@@ -1,0 +1,55 @@
+{
+  "name": "strip-ansi-modern",
+  "version": "1.0.0",
+  "description": "A modern, TypeScript-first, zero-dependency ANSI escape sequence stripper.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup --config tsup.config.js",
+    "test": "vitest run --coverage --reporter dot",
+    "lint": "tsc --noEmit",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run lint && npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=14"
+  },
+  "keywords": [
+    "ansi",
+    "strip-ansi",
+    "colors",
+    "terminal",
+    "typescript",
+    "esm",
+    "cjs",
+    "zero-dependencies"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourname/strip-ansi-modern.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourname/strip-ansi-modern/issues"
+  },
+  "homepage": "https://github.com/yourname/strip-ansi-modern#readme",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^2.1.9",
+    "tsup": "^8.0.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
+  }
+}
